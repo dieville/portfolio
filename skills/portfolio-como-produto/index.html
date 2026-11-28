@@ -900,7 +900,7 @@ Contato e trabalho: <strong>dieville.com.br</strong>.</p>
 <option>UX Research</option><option>UX Writing</option><option>UI Design</option><option>UX Design</option><option>Product Design</option><option>UX Builder ou Design Engineer</option><option>Estudando ou em transição</option><option>Recruto ou lidero design</option><option>Outra</option>
 </select></div>
 <button class="btn" id="b" type="submit">Receber o pacote</button>
-<p class="ok" id="ok" role="status">Prontinho. O download do pacote já começou e o link está indo para o seu e-mail.</p>
+<p class="ok" id="ok" role="status"></p>
 <p class="err" id="er" role="alert"></p>
 <p class="fine">Guardo só o e-mail e o papel, para medir uso e avisar de versão nova. Nada de lista comprada, nada de repasse. Você pode pedir a remoção quando quiser.</p>
 </form>
@@ -969,21 +969,31 @@ Contato e trabalho: <strong>dieville.com.br</strong>.</p>
  var ARQ="/skills/portfolio-como-produto/portfolio-como-produto-pacote.zip";
  function erro(t){ER.textContent=t;ER.style.display='block';B.disabled=false;B.textContent='Receber o pacote'}
  function baixar(){var a=document.createElement('a');a.href=ARQ;a.download="portfolio-como-produto-pacote.zip";document.body.appendChild(a);a.click();a.remove()}
+ function noCelular(){try{return matchMedia('(pointer:coarse)').matches&&innerWidth<900}catch(e){return innerWidth<900}}
+ function fim(texto){F.querySelectorAll('.field,#b').forEach(function(n){n.style.display='none'});OK.textContent=texto;OK.style.display='block'}
  F.addEventListener('submit',function(ev){
   ev.preventDefault();ER.style.display='none';
   var email=document.getElementById('e').value.trim(),papel=document.getElementById('p').value;
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){erro('Confere o e-mail: faltou alguma coisa.');return}
   B.disabled=true;B.textContent='Enviando...';
   var origem=new URLSearchParams(location.search).get('utm_source')||document.referrer||'direto';
-  if(MODO==="PREVIEW"){setTimeout(function(){F.querySelectorAll('.field,#b').forEach(function(n){n.style.display='none'});OK.style.display='block';OK.textContent='Prontinho. (Mockup: aqui o arquivo baixa e o e-mail sai.)'},600);return}
+  if(MODO==="PREVIEW"){setTimeout(function(){fim(noCelular()?'Mandei para o seu e-mail. (Mockup.)':'Baixei o pacote aqui e mandei também para o seu e-mail. (Mockup.)')},600);return}
   var sb=supabase.createClient('https://frbwozhudkjiidwxsnuf.supabase.co','sb_publishable_zatkDozUksqw3ZbuC0jnrQ_PYTC9aJX');
   sb.from('skill_leads').insert({email:email,papel:papel||null,material:'portfolio-como-produto',origem:String(origem).slice(0,300)}).then(function(r){
    if(r.error&&r.error.code!=='23505'){erro('Deu problema ao salvar. Tenta de novo em um minuto, ou me escreve em dieville@gmail.com.');return}
-   baixar();
-   F.querySelectorAll('.field,#b').forEach(function(n){n.style.display='none'});
-   OK.style.display='block';
+   var movel=noCelular();
+   if(movel){
+    fim('Mandei para o seu e-mail. Abra no computador quando for usar: o pacote é um .zip com dois arquivos de texto.');
+   }else{
+    baixar();
+    fim('Baixei o pacote aqui. Mandei também para o seu e-mail, para você achar quando precisar e receber as versões novas.');
+   }
    sb.functions.invoke('enviar-skill',{body:{email:email,material:'portfolio-como-produto'}}).then(function(x){
-     if(x&&x.error){OK.textContent='Prontinho, o download já começou. O e-mail com o link pode demorar um pouco.'}
+     if(x&&x.error){
+      OK.textContent=movel
+       ?'Pedido registrado, mas o e-mail não saiu agora. Me escreve em dieville@gmail.com que eu mando na mão.'
+       :'Baixei o pacote aqui. O e-mail com a sua cópia pode demorar um pouco para chegar.';
+     }
    });
    try{window.clarity&&window.clarity('event','skill-download')}catch(e){}
   });
