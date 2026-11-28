@@ -88,8 +88,9 @@ footer{max-width:1120px;margin:0 auto;padding:32px;display:flex;flex-wrap:wrap;g
 .doc pre{background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:20px;overflow-x:auto;margin:0 0 24px}
 .doc pre code{font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.65;color:var(--text2);white-space:pre}
 .doc :not(pre)>code{font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--chip);padding:2px 6px;border-radius:5px;color:#D9D6F2}
-.doc input[type=checkbox]{accent-color:var(--accent);margin-right:8px}
-.doc ul:has(input[type=checkbox]){list-style:none;padding-left:2px}
+.doc .cb{flex:0 0 auto;width:18px;height:18px;margin-top:4px;border:1.5px solid var(--text3);border-radius:4px;background:var(--alt)}
+.doc li:has(>.cb){display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.doc ul:has(.cb){list-style:none;padding-left:0}
 /* download */
 .dl{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
 .field{display:flex;flex-direction:column;gap:7px;margin:0 0 18px}
@@ -854,20 +855,20 @@ Não amenize crítica para me agradar. Não use travessão.
 <hr />
 <h2 id="checklist-antes-de-publicar">Checklist antes de publicar</h2>
 <ul>
-<li><input type="checkbox" aria-label="marcar item">Objetivo escrito em uma frase, e a página inteira serve a ele</li>
-<li><input type="checkbox" aria-label="marcar item">Teste de 5 segundos com 5 pessoas, com três acertando o que você faz</li>
-<li><input type="checkbox" aria-label="marcar item">A evidência de cada case é do tipo que o meu papel precisa provar</li>
-<li><input type="checkbox" aria-label="marcar item">Todo número verificado na fonte original</li>
-<li><input type="checkbox" aria-label="marcar item">Papel real declarado em cada case, com o time citado</li>
-<li><input type="checkbox" aria-label="marcar item">Toda afirmação sobre você tem lastro em algum case</li>
-<li><input type="checkbox" aria-label="marcar item">Nenhum adjetivo de autoavaliação</li>
-<li><input type="checkbox" aria-label="marcar item">Pelo menos um case mostra o que foi descartado e o que ficou aberto</li>
-<li><input type="checkbox" aria-label="marcar item">Contraste, teclado, texto alternativo e hierarquia de títulos conferidos</li>
-<li><input type="checkbox" aria-label="marcar item">Contato visível sem rolar até o fim</li>
-<li><input type="checkbox" aria-label="marcar item">Revisão de texto feita com os olhos, não só pela IA (ela não pega tudo)</li>
-<li><input type="checkbox" aria-label="marcar item">Leitura por um par e, se possível, por quem contrata</li>
-<li><input type="checkbox" aria-label="marcar item">Data da próxima revisão marcada na agenda</li>
-<li><input type="checkbox" aria-label="marcar item">Decisões registradas em arquivo</li>
+<li><span class='cb'></span>Objetivo escrito em uma frase, e a página inteira serve a ele</li>
+<li><span class='cb'></span>Teste de 5 segundos com 5 pessoas, com três acertando o que você faz</li>
+<li><span class='cb'></span>A evidência de cada case é do tipo que o meu papel precisa provar</li>
+<li><span class='cb'></span>Todo número verificado na fonte original</li>
+<li><span class='cb'></span>Papel real declarado em cada case, com o time citado</li>
+<li><span class='cb'></span>Toda afirmação sobre você tem lastro em algum case</li>
+<li><span class='cb'></span>Nenhum adjetivo de autoavaliação</li>
+<li><span class='cb'></span>Pelo menos um case mostra o que foi descartado e o que ficou aberto</li>
+<li><span class='cb'></span>Contraste, teclado, texto alternativo e hierarquia de títulos conferidos</li>
+<li><span class='cb'></span>Contato visível sem rolar até o fim</li>
+<li><span class='cb'></span>Revisão de texto feita com os olhos, não só pela IA (ela não pega tudo)</li>
+<li><span class='cb'></span>Leitura por um par e, se possível, por quem contrata</li>
+<li><span class='cb'></span>Data da próxima revisão marcada na agenda</li>
+<li><span class='cb'></span>Decisões registradas em arquivo</li>
 </ul>
 <hr />
 <h2 id="sobre-este-material">Sobre este material</h2>

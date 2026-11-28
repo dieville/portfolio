@@ -111,8 +111,9 @@ footer{max-width:1120px;margin:0 auto;padding:32px;display:flex;flex-wrap:wrap;g
 .doc pre{background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:20px;overflow-x:auto;margin:0 0 24px}
 .doc pre code{font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.65;color:var(--text2);white-space:pre}
 .doc :not(pre)>code{font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--chip);padding:2px 6px;border-radius:5px;color:#D9D6F2}
-.doc input[type=checkbox]{accent-color:var(--accent);margin-right:8px}
-.doc ul:has(input[type=checkbox]){list-style:none;padding-left:2px}
+.doc .cb{flex:0 0 auto;width:18px;height:18px;margin-top:4px;border:1.5px solid var(--text3);border-radius:4px;background:var(--alt)}
+.doc li:has(>.cb){display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.doc ul:has(.cb){list-style:none;padding-left:0}
 /* download */
 .dl{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
 .field{display:flex;flex-direction:column;gap:7px;margin:0 0 18px}
@@ -213,6 +214,7 @@ def corpo(md_text):
     while i < len(linhas) and (linhas[i].startswith(">") or linhas[i].strip() == ""):
         i += 1
     t = "\n".join(linhas[i:])
+    t = re.sub(r"^(\s*)- \[ \] ", r"\1- <span class='cb'></span>", t, flags=re.M)
     html = markdown.markdown(t, extensions=["tables", "fenced_code", "attr_list", "sane_lists"])
     # ids e sumario a partir dos h2
     toc = []
@@ -224,7 +226,6 @@ def corpo(md_text):
         return f'<h{nivel} id="{s}">{texto}</h{nivel}>'
     html = re.sub(r"<h([23])>(.*?)</h\1>", add_id, html, flags=re.S)
     # caixas de selecao da checklist
-    html = html.replace("[ ] ", '<input type="checkbox" aria-label="marcar item">')
     # chamado de download no meio da leitura, antes da primeira fase
     alvo = '<h2 id="fase-0-objetivo-antes-de-tudo">'
     if alvo in html:

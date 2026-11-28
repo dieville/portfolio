@@ -251,13 +251,13 @@ svg.robo{--blue-1:#A99BDB;--blue-2:#6E5CB0;--navy-1:#6252A8;--navy-2:#3A2D78;--g
 <body>
 <div style="width: 100%; background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; line-height: 1.5">
 
-<div class="minibar" id="minibar" aria-hidden="true"><div class="in"><a href="#" id="toTop" aria-label="Voltar ao topo" style="display:flex;align-items:center;gap:8px"><img src="img/logo.svg" alt="Diéville" width="98" height="20" style="display:block"><span style="color:#7E7CCC">↑</span></a><span class="l"><a href="#projetos">Cases</a><a href="sobre.html">Sobre</a><a class="cta" href="#contato">Quero conversar</a></span></div></div>
+<div class="minibar" id="minibar" aria-hidden="true"><div class="in"><a href="#" id="toTop" aria-label="Voltar ao topo" style="display:flex;align-items:center;gap:8px"><img src="img/logo.svg" alt="Diéville" width="98" height="20" style="display:block"><span style="color:#7E7CCC">↑</span></a><span class="l"><a href="#projetos">Cases</a><a href="sobre.html">Sobre</a><a href="skills/">Skills</a><a class="cta" href="#contato">Quero conversar</a></span></div></div>
 <!-- TOPO -->
 <header style="position: relative; height: 760px; overflow: hidden; background: #0F0E14">
 <img fetchpriority="high" src="img/eu-setup.jpg" alt="Diéville trabalhando no setup, em frente aos monitores" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 35%; opacity: 0.75">
 <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,14,20,0.96) 0%, rgba(15,14,20,0.82) 45%, rgba(15,14,20,0.25) 100%)"></div>
 <div style="position: relative; max-width: 1120px; margin: 0 auto; padding: 24px 32px; color: #F2F1F6; height: 100%; box-sizing: border-box; display: flex; flex-direction: column">
-<nav style="display: flex; justify-content: space-between; align-items: center; font-family: 'Inter', system-ui, sans-serif; font-size: 15px; font-weight: 500"><a href="index.html" aria-label="Diéville, início" style="display:flex;align-items:center;gap:10px;text-decoration:none"><img src="img/logo.svg" alt="Diéville" width="118" height="24" style="display:block"><span class="vtag" style="color: #7E7CCC">v2.2</span></a><button class="burger" id="burger" aria-expanded="false" aria-controls="navl" aria-label="Abrir menu">☰</button><span id="navl" style="display: flex; gap: 24px; align-items: center"><a href="#projetos" style="text-decoration: none">Cases</a><a href="sobre.html" style="text-decoration: none">Sobre</a><a href="#contato" style="text-decoration: none; padding: 8px 14px; border-radius: 8px; background: #7E7CCC; color: #0F0E14">Quero conversar</a><span class="tip"><button id="tMov" class="ico" aria-pressed="false" aria-label="Reduzir movimento" aria-describedby="tMovTip"><span class="mv-sw" aria-hidden="true"></span><span class="mv-t">Animações</span></button><span class="tipbox" role="tooltip" id="tMovTip">Reduzir movimento</span></span></span></nav>
+<nav style="display: flex; justify-content: space-between; align-items: center; font-family: 'Inter', system-ui, sans-serif; font-size: 15px; font-weight: 500"><a href="index.html" aria-label="Diéville, início" style="display:flex;align-items:center;gap:10px;text-decoration:none"><img src="img/logo.svg" alt="Diéville" width="118" height="24" style="display:block"><span class="vtag" style="color: #7E7CCC">v2.2</span></a><button class="burger" id="burger" aria-expanded="false" aria-controls="navl" aria-label="Abrir menu">☰</button><span id="navl" style="display: flex; gap: 24px; align-items: center"><a href="#projetos" style="text-decoration: none">Cases</a><a href="sobre.html" style="text-decoration: none">Sobre</a><a href="skills/" style="text-decoration: none">Skills</a><a href="#contato" style="text-decoration: none; padding: 8px 14px; border-radius: 8px; background: #7E7CCC; color: #0F0E14">Quero conversar</a><span class="tip"><button id="tMov" class="ico" aria-pressed="false" aria-label="Reduzir movimento" aria-describedby="tMovTip"><span class="mv-sw" aria-hidden="true"></span><span class="mv-t">Animações</span></button><span class="tipbox" role="tooltip" id="tMovTip">Reduzir movimento</span></span></span></nav>
 <div class="hero-grid"><div style="max-width: 620px; display: flex; flex-direction: column; gap: 20px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #7E7CCC"><span id="boot" aria-hidden="true"></span><span class="sr" id="bootSr">Product Designer sênior</span></div>
 <h1 style="margin: 0; font-size: 60px; line-height: 1.02; letter-spacing: -0.03em">Coleciono histórias.<br>Estruturo produtos que funcionam.</h1>
@@ -386,6 +386,28 @@ svg.robo{--blue-1:#A99BDB;--blue-2:#6E5CB0;--navy-1:#6252A8;--navy-2:#3A2D78;--g
 </div>
 <div style="flex: 1 1 100%; display: flex; flex-direction: column"><div class="trail" aria-label="Trajetória, da primeira à atual"><span class="mono">TRAJETÓRIA</span><ol><li><b>Whiletrue</b><small>2021 · freela UI</small></li><li><b>GLIC</b><small>2022 · healthtech</small></li><li><b>Quiker</b><small>2022 a 2025</small></li><li class="now"><b>Boavista</b><small>2025 · agora</small></li></ol></div>
 <a href="sobre.html#trajetoria" style="margin-top: 16px; align-self: flex-start; font-weight: 600; color: var(--accent); text-decoration: none">Ver a trajetória completa →</a></div>
+</div>
+</section>
+<!-- SKILLS ABERTAS -->
+<section id="skills" style="border-top: 1px solid var(--line)">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">SKILLS ABERTAS</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.1; letter-spacing: -0.01em">Os métodos que eu uso, abertos</h2>
+<p style="margin: 0; font-size: 17px; color: var(--text2)">Transformei o meu processo em instruções que uma IA consegue seguir. Em vez de guardar, publico: um material por vez, grátis, com licença que permite adaptar e ensinar. Método, não template, então o resultado de cada pessoa sai diferente.</p>
+<p style="margin: 0; font-size: 17px; color: var(--text2)">Junto com a mentoria, é como eu passo adiante o que aprendi em doze anos de design.</p>
+<a href="skills/" style="margin-top: 8px; align-self: flex-start; font-weight: 600; color: var(--accent); text-decoration: none">Ver a coleção &rarr;</a>
+</div>
+<a href="skills/portfolio-como-produto/" style="flex: 1 1 420px; min-width: 0; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 30px 30px 26px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 28px; color: var(--accent); line-height: 1">01</span><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.01em">Portfólio como Produto</span></div>
+<p style="margin: 0; color: var(--text2)">Método em sete fases para montar ou reconstruir um portfólio de UX e de produto, com apoio de IA. Do objetivo à manutenção, com prompts prontos e adaptação por papel.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<span style="padding: 5px 10px; border-radius: 99px; background: #1E3A2E; color: #9FE3BE">grátis</span>
+<span style="padding: 5px 10px; border-radius: 99px; background: var(--chip); color: var(--text2)">25 min de leitura</span>
+<span style="padding: 5px 10px; border-radius: 99px; background: var(--chip); color: var(--text2)">CC BY 4.0</span>
+</div>
+<span style="margin-top: 10px; font-weight: 600; color: var(--accent)">Ler o material &rarr;</span>
+</a>
 </div>
 </section>
 <!-- FORA DO FIGMA -->
